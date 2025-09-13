@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request a Book</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link rel="stylesheet" href="Require.css">
+  <!-- EmailJS Script -->
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "6G4CS8WLDFbc2PtjA",
+      });
+   })();
+</script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+ <header>
+        <h1>Our Books</h1>
+        <div class="logo">📚 BookHub</div>
+         <nav>
+        <a href="Home Book.html">Home</a>
+        <a href="Cart.html">Cart</a>
+        <a href="Sign.html">Sign In</a>
+        <a href="Books.html">Browse Books</a>
+        <a href="Selling.html">Sell Books</a>
+        <a href="Contact.html">Contact</a>
+    </nav>
+ </header>
+
+<!-- Request Section -->
+<div class="req-container">
+  <h2>Can't find your book?</h2>
+  <form id="reqForm">
+    <input type="text" name="name" placeholder="Your Name" required><br>
+    <input type="email" name="email" placeholder="Your Email" required><br>
+    <input type="text" name="domain" placeholder="Book/Domain Interested In" required><br>
+    <textarea name="details" rows="4" placeholder="Any specific requirements?" required></textarea><br>
+    <button type="submit" id="submitBtn">Submit Request</button>
+  </form>
+  <div class="success-message" id="successMsg">Request submitted successfully! We'll get back to you soon.</div>
+  <div class="error-message" id="errorMsg"></div>
+</div>
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2023 Online Books Resume Store</p>
+</footer>
+
+<!-- Styles for messages -->
+<style>
+  #successMsg, #errorMsg {
+    display: none;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  #successMsg {
+    color: green;
+  }
+  #errorMsg {
+    color: red;
+  }
+</style>
+
+<script>
+  emailjs.init("6G4CS8WLDFbc2PtjA"); 
+
+  document.getElementById('reqForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg = document.getElementById('errorMsg');
+
+    submitBtn.disabled = true;
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    const form = e.target;
+    const formData = {
+      name: form.name.value,
+      email: form.email.value,
+      domain: form.domain.value,
+      details: form.details.value
+    };
+
+    console.log("Form data:", formData);
+
+    emailjs.send('service_nm5z50h', 'template_y3j6w7d', formData)
+      .then(function(response) {
+        console.log('SUCCESS!', response.status, response.text);
+        successMsg.style.display = 'block';
+        form.reset();
+      }, function(error) {
+        console.log('FAILED...', error);
+        errorMsg.textContent = "Failed to send request. Please try again.";
+        errorMsg.style.display = 'block';
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+      });
+  });
+</script>
+
+
+<!-- JavaScript -->
+<script src="require.js"></script>

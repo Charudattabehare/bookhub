@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="Style1.css">
+     <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init({
+        publicKey: "XiTo_hNCOSNPiWlvU", // Your public key
+      });
+    })();
+  </script>
+</head>
+<body>
+    <nav>
+        <div class="logo">📚 BookHub</div>
+        <a href="Home Book.html">Home</a>
+        <a href="Cart.html">Cart</a>
+        <a href="Account.html">Account</a>
+        <a href="Books.html">Browse Books</a>
+        <a href="Selling.html">Sell Books</a>
+        <a href="Contact.html">Contact</a>
+    </nav>
+    <div class="container">
+  <h2>Contact Us</h2>
+  
+  <form id="contact-form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" required />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required></textarea>
+
+    <button type="submit" class="btn">Send</button>
+  </form>
+</div>
+    <footer>
+        <p>&copy; 2023 Online Books Resume Store</p>
+    </footer>
+
+
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function(event) {
+  event.preventDefault(); // Prevent page refresh
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !subject || !message) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  const templateParams = {
+    from_name: name,
+    from_email: email,
+    subject: subject,
+    message: message
+  };
+
+  emailjs.send("service_uowo58a", "template_7op7dho", templateParams)
+    .then(response => {
+        
+      alert("Message sent successfully!");
+      document.getElementById("contact-form").reset();
+    })
+      alert("✅ Message sent successfully!");
+      document.getElementById("contact-form").reset();
+    })
+    .catch(function(error) {
+      console.error("EmailJS Error:", error);
+      alert("❌ Failed to send message. Please try again.");
+    });
+
+    </script>
+</body>
+</html>
